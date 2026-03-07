@@ -48,7 +48,7 @@ export function useSocketSimulator() {
       }
 
       if (Math.random() < 0.02 && c.discrepancy > 15) {
-        setAlerts((a) => [{ id: Date.now(), company: c.name, sector: c.sector, type: "Discrepancy >20%", discrepancy: c.discrepancy, iot: c.iot, satellite: c.satellite, time: "just now", severity: c.discrepancy > 25 ? "critical" : "high", hash: randomHash(), status: "pending" }, ...a].slice(0, 50));
+        setAlerts((a) => [{ id: Date.now(), company: c.name, sector: c.sector, type: "Discrepancy >20%", discrepancy: c.discrepancy, iot: c.iot, satellite: c.satellite, time: "just now", severity: (c.discrepancy > 25 ? "critical" : "high") as "critical" | "high", hash: randomHash(), status: "pending" }, ...a].slice(0, 50));
       }
 
       setLiveFeed((f) => [...newFeedItems, ...f].slice(0, 50));
