@@ -1,14 +1,25 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import LiveTicker from "@/components/LiveTicker";
+import Navbar from "@/components/landing/Navbar";
+import HeroSection from "@/components/landing/HeroSection";
+import StatsRow from "@/components/landing/StatsRow";
+import HowItWorks from "@/components/landing/HowItWorks";
+import CarbonCalculator from "@/components/landing/CarbonCalculator";
+import ForSections from "@/components/landing/ForSections";
+import SDGSection from "@/components/landing/SDGSection";
+import Footer from "@/components/landing/Footer";
 
-const Index = () => {
+export default function LandingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <LiveTicker />
+      <Navbar />
+      <HeroSection />
+      <StatsRow />
+      <HowItWorks />
+      <CarbonCalculator />
+      <ForSections />
+      <SDGSection />
+      <Footer />
     </div>
   );
-};
-
-export default Index;
+}

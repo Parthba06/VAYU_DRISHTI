@@ -1,0 +1,123 @@
+import { generateHourlyData, gradeDistribution, sectorEmissionMonthly } from "@/data/mockData";
+import { useSocketSimulator } from "@/hooks/useSocketSimulator";
+import TrendArrow from "@/components/TrendArrow";
+import GradeBadge from "@/components/GradeBadge";
+import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, ComposedChart, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
+
+export default function AnalyticsPage() {
+  const { companies } = useSocketSimulator();
+  const hourlyData = generateHourlyData();
+
+  const topImprovers = [...companies].filter((c) => c.trend === "down").sort((a, b) => b.trendPct - a.trendPct).slice(0, 5);
+  const mostFlagged = [...companies].filter((c) => c.flagged).slice(0, 5);
+
+  const sectorEmissions = [
+    { name: "Industry", value: companies.filter((c) => c.sector === "Industry").reduce((s, c) => s + c.emissions, 0), color: "#2563eb" },
+    { name: "Transport", value: companies.filter((c) => c.sector === "Transport").reduce((s, c) => s + c.emissions, 0), color: "#0891b2" },
+    { name: "Energy", value: companies.filter((c) => c.sector === "Energy").reduce((s, c) => s + c.emissions, 0), color: "#7c3aed" },
+  ];
+
+  return (
+    <div className="space-y-6 animate-fade-up">
+      <h1 className="text-xl font-display font-bold text-foreground">Analytics & Insights</h1>
+
+      {/* Row 1 */}
+      <div className="grid lg:grid-cols-3 gap-4">
+        <div className="card-dashboard p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Sector Emission Trends — 24h</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <LineChart data={hourlyData}>
+              <XAxis dataKey="hour" tick={{ fontSize: 9 }} stroke="#94a3b8" />
+              <YAxis tick={{ fontSize: 9 }} stroke="#94a3b8" />
+              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Line type="monotone" dataKey="industry" stroke="#2563eb" dot={false} name="Industry" />
+              <Line type="monotone" dataKey="transport" stroke="#0891b2" dot={false} name="Transport" />
+              <Line type="monotone" dataKey="energy" stroke="#7c3aed" dot={false} name="Energy" />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card-dashboard p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Company Compliance Distribution</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={gradeDistribution}>
+              <XAxis dataKey="grade" tick={{ fontSize: 11 }} stroke="#94a3b8" />
+              <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
+              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                {gradeDistribution.map((e, i) => <Cell key={i} fill={e.color} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card-dashboard p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Sector Share of Total Emissions</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <PieChart>
+              <Pie data={sectorEmissions} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={75} label={({ name }) => name}>
+                {sectorEmissions.map((e, i) => <Cell key={i} fill={e.color} />)}
+              </Pie>
+              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* Row 2 */}
+      <div className="card-dashboard p-5">
+        <h3 className="text-sm font-semibold text-foreground mb-4">Verified vs Flagged vs Self-Reported — Monthly</h3>
+        <ResponsiveContainer width="100%" height={280}>
+          <ComposedChart data={sectorEmissionMonthly}>
+            <XAxis dataKey="month" tick={{ fontSize: 10 }} stroke="#94a3b8" />
+            <YAxis yAxisId="left" tick={{ fontSize: 10 }} stroke="#94a3b8" />
+            <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} stroke="#d97706" />
+            <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Bar yAxisId="left" dataKey="verified" fill="#2563eb" name="Verified" radius={[4, 4, 0, 0]} />
+            <Bar yAxisId="left" dataKey="flagged" fill="#dc2626" name="Flagged" radius={[4, 4, 0, 0]} />
+            <Line yAxisId="right" type="monotone" dataKey="discrepancyRate" stroke="#d97706" name="Discrepancy %" dot />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+
+      {/* Row 3 */}
+      <div className="grid lg:grid-cols-2 gap-4">
+        <div className="card-dashboard p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-3">Top 5 Improvers</h3>
+          <div className="space-y-2">
+            {topImprovers.map((c, i) => (
+              <div key={c.id} className="flex items-center justify-between py-2 border-b border-dash-border">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-primary w-4">#{i + 1}</span>
+                  <span className="text-sm font-medium text-foreground">{c.name}</span>
+                </div>
+                <TrendArrow trend={c.trend} pct={c.trendPct} />
+              </div>
+            ))}
+            {topImprovers.length === 0 && <p className="text-xs text-muted-foreground">No improving companies currently</p>}
+          </div>
+        </div>
+        <div className="card-dashboard p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-3">Top 5 Most Flagged</h3>
+          <div className="space-y-2">
+            {mostFlagged.map((c, i) => (
+              <div key={c.id} className="flex items-center justify-between py-2 border-b border-dash-border">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-danger w-4">#{i + 1}</span>
+                  <span className="text-sm font-medium text-foreground">{c.name}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <GradeBadge score={c.score} size="sm" />
+                  <span className="text-xs font-mono text-danger">{c.discrepancy}%</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
