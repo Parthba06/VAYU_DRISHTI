@@ -21,10 +21,10 @@ export default function OverviewPage() {
   }, []);
 
   const kpis = [
-    { icon: "🏭", value: "847", label: "Companies Tracked", sub: "↑ 12 registered this week", color: "border-l-primary", subColor: "text-success" },
-    { icon: "⚠", value: String(alerts.filter((a) => a.status === "pending").length), label: "Active Flags Today", sub: `${alerts.filter((a) => a.severity === "critical").length} critical · ${alerts.filter((a) => a.severity === "high").length} high`, color: "border-l-danger", subColor: "text-muted-foreground" },
-    { icon: "🔗", value: "3,241", label: "Blockchain Records", sub: "↑ 47 written today", color: "border-l-purple", subColor: "text-muted-foreground" },
-    { icon: "✓", value: "94.2%", label: "Data Verified Today", sub: "↑ 2.1% vs yesterday", color: "border-l-success", subColor: "text-success" },
+    { icon: "🏭", value: "847", label: "Companies Tracked", sub: "↑ 12 registered this week", borderColor: "border-l-[#2563eb]", numColor: "from-[#2563eb] to-[#0891b2]", iconBg: "bg-[#2563eb]/10 text-[#2563eb]", subColor: "text-success" },
+    { icon: "⚠", value: String(alerts.filter((a) => a.status === "pending").length), label: "Active Flags Today", sub: `${alerts.filter((a) => a.severity === "critical").length} critical · ${alerts.filter((a) => a.severity === "high").length} high`, borderColor: "border-l-[#dc2626]", numColor: "from-[#dc2626] to-[#f87171]", iconBg: "bg-[#dc2626]/10 text-[#dc2626]", subColor: "text-muted-foreground" },
+    { icon: "🔗", value: "3,241", label: "Blockchain Records", sub: "↑ 47 written today", borderColor: "border-l-[#7c3aed]", numColor: "from-[#7c3aed] to-[#c084fc]", iconBg: "bg-[#7c3aed]/10 text-[#7c3aed]", subColor: "text-muted-foreground" },
+    { icon: "✓", value: "94.2%", label: "Data Verified Today", sub: "↑ 2.1% vs yesterday", borderColor: "border-l-[#059669]", numColor: "from-[#059669] to-[#34d399]", iconBg: "bg-[#059669]/10 text-[#059669]", subColor: "text-success" },
   ];
 
   const tabs = ["Active Sectors (3)", `Recent Flags (${alerts.length})`, "Latest Records (10)", "Resolved Today (8)"];
@@ -47,14 +47,16 @@ export default function OverviewPage() {
       {/* KPIs */}
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {kpis.map((k, i) => (
-          <div key={i} className={`card-dashboard p-5 border-l-4 ${k.color}`}>
-            <div className="flex items-start justify-between">
+          <div key={i} className={`bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:-translate-y-1 transition-all duration-300 border-l-[3px] ${k.borderColor}`}>
+            <div className="flex items-start justify-between relative">
               <div>
                 <p className="text-xs text-muted-foreground mb-1">{k.label}</p>
-                <p className="text-2xl font-display font-bold gradient-text">{k.value}</p>
-                <p className={`text-[11px] mt-1 ${k.subColor}`}>{k.sub}</p>
+                <p className={`text-[32px] font-display font-extrabold bg-gradient-to-br ${k.numColor} bg-clip-text text-transparent leading-none mt-1`}>{k.value}</p>
+                <p className={`text-[11px] mt-2 ${k.subColor}`}>{k.sub}</p>
               </div>
-              <span className="text-2xl">{k.icon}</span>
+              <div className={`w-[40px] h-[40px] rounded-full flex items-center justify-center text-[20px] ${k.iconBg}`}>
+                {k.icon}
+              </div>
             </div>
           </div>
         ))}
@@ -110,8 +112,8 @@ export default function OverviewPage() {
       </div>
 
       {/* Area Chart */}
-      <div className="card-dashboard p-5">
-        <h3 className="text-sm font-semibold text-foreground mb-4">Live Sector Emission Feed — Last 24 Hours</h3>
+      <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+        <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Live Sector Emission Feed — Last 24 Hours</h3>
         <ResponsiveContainer width="100%" height={300}>
           <AreaChart data={hourlyData}>
             <defs>
@@ -121,7 +123,11 @@ export default function OverviewPage() {
             </defs>
             <XAxis dataKey="hour" tick={{ fontSize: 10 }} stroke="#94a3b8" />
             <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
-            <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }} />
+            <Tooltip 
+              contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+              itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+              labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+            />
             <Legend />
             <Area type="monotone" dataKey="industry" stroke="#2563eb" fill="url(#gIndustry)" name="Industry" />
             <Area type="monotone" dataKey="transport" stroke="#0891b2" fill="url(#gTransport)" name="Transport" />

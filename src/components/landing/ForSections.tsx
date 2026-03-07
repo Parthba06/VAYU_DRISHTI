@@ -38,7 +38,7 @@ export default function ForSections() {
             <div>
               <h3 className="text-2xl lg:text-3xl font-display font-bold text-foreground mb-4">Take Real Enforcement Action</h3>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Move beyond self-reported data. EcoTrace gives regulators live discrepancy alerts, blockchain-verified audit trails, and one-click PDF compliance reports.
+                Move beyond self-reported data. VayuDrishti gives regulators live discrepancy alerts, blockchain-verified audit trails, and one-click PDF compliance reports.
               </p>
               <div className="space-y-3 mb-6">
                 {regulatorChecks.map((c) => (

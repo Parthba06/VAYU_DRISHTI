@@ -18,7 +18,7 @@ export default function GradeBadge({ score, size = "md", showLabel = false }: Gr
     <div className="flex items-center gap-2">
       <div
         className="rounded-full flex items-center justify-center font-bold font-display"
-        style={{ width: s, height: s, backgroundColor: color, color: "white", fontSize: s * 0.4 }}
+        style={{ width: s, height: s, backgroundColor: color, color: "white", fontSize: s * 0.4, boxShadow: `inset 0 0 12px rgba(255,255,255,0.3), 0 4px 12px ${color}60` }}
       >
         {grade}
       </div>

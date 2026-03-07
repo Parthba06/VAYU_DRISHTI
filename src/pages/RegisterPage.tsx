@@ -57,11 +57,11 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left Panel */}
-      <div className="hidden lg:flex lg:w-[40%] relative overflow-hidden items-center justify-center" style={{ background: "linear-gradient(160deg, #1e3a8a, #2563eb, #0891b2)" }}>
+      <div className="hidden lg:flex lg:w-[40%] relative overflow-hidden items-center justify-center" style={{ background: "linear-gradient(160deg, #1e3a8a, #2563eb)" }}>
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px)" }} />
         <div className="relative text-center px-10">
-          <Globe size={48} className="text-primary-foreground mx-auto mb-4" />
-          <h2 className="text-2xl font-display font-extrabold text-primary-foreground mb-2">EcoTrace</h2>
+          <Globe size={48} className="text-primary-foreground mx-auto mb-4 animate-float" />
+          <h2 className="text-2xl font-display font-extrabold text-primary-foreground mb-2">VayuDrishti</h2>
           <p className="text-primary-border text-sm mb-8">Join the Accountability Movement</p>
           <div className="space-y-4 text-left">
             {[{ icon: "🛰️", text: "NASA GEOS-CF satellite verification" }, { icon: "🤖", text: "87% accurate AI emission forecasting" }, { icon: "🔗", text: "Polygon blockchain audit trail" }].map((b) => (
@@ -76,7 +76,7 @@ export default function RegisterPage() {
       </div>
 
       {/* Right Panel */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-card">
+      <div className="flex-1 flex items-center justify-center p-8 bg-white">
         <div className="w-full max-w-[480px] animate-fade-up">
           {/* Progress */}
           <div className="flex items-center justify-center gap-4 mb-8">
@@ -99,11 +99,11 @@ export default function RegisterPage() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1">Organization Name</label>
-                  <input type="text" className="w-full px-3 py-2.5 border border-input rounded-lg text-sm bg-card outline-none focus:ring-2 focus:ring-primary/20" value={orgName} onChange={(e) => setOrgName(e.target.value)} />
+                  <input type="text" className="w-full px-3 py-2.5 bg-[#f1f5f9] border border-transparent rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#2563eb]" value={orgName} onChange={(e) => setOrgName(e.target.value)} />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1">Official Email</label>
-                  <input type="email" className="w-full px-3 py-2.5 border border-input rounded-lg text-sm bg-card outline-none focus:ring-2 focus:ring-primary/20" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <input type="email" className="w-full px-3 py-2.5 bg-[#f1f5f9] border border-transparent rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#2563eb]" value={email} onChange={(e) => setEmail(e.target.value)} />
                   <p className="text-[11px] text-muted-foreground mt-1">Must be official org domain</p>
                 </div>
                 <div>
@@ -129,7 +129,7 @@ export default function RegisterPage() {
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1">Password</label>
                   <div className="relative">
-                    <input type={showPw ? "text" : "password"} className="w-full px-3 py-2.5 border border-input rounded-lg text-sm bg-card outline-none focus:ring-2 focus:ring-primary/20 pr-10" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <input type={showPw ? "text" : "password"} className="w-full px-3 py-2.5 bg-[#f1f5f9] border border-transparent rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#2563eb] pr-10" value={password} onChange={(e) => setPassword(e.target.value)} />
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground" onClick={() => setShowPw(!showPw)}>
                       {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                     </div>
@@ -138,7 +138,7 @@ export default function RegisterPage() {
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1">Confirm Password</label>
                   <div className="relative">
-                    <input type="password" className="w-full px-3 py-2.5 border border-input rounded-lg text-sm bg-card outline-none focus:ring-2 focus:ring-primary/20 pr-10" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} />
+                    <input type="password" className="w-full px-3 py-2.5 bg-[#f1f5f9] border border-transparent rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#2563eb] pr-10" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} />
                     {confirmPw && (
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
                         {password === confirmPw ? <Check size={16} className="text-success" /> : <span className="text-xs text-danger">✗</span>}

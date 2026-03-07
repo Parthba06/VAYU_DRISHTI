@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
 function AnimatedNumber({ value, suffix = "" }: { value: string; suffix?: string }) {
-  return <span className="gradient-text font-display font-extrabold text-3xl lg:text-4xl">{value}{suffix}</span>;
+  return (
+    <span
+      className="font-display font-extrabold text-[36px] inline-block animate-[countUp_1s_ease-out_forwards]"
+      style={{
+        background: "linear-gradient(135deg, #2563eb, #0891b2)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent"
+      }}
+    >
+      {value}{suffix}
+    </span>
+  );
 }
 
 export default function StatsRow() {
@@ -15,10 +26,10 @@ export default function StatsRow() {
   }, []);
 
   const stats = [
-    { number: "3+", desc: "Sectors tracked in real-time", sub: "Industry · Transport · Energy" },
-    { number: "87%", desc: "Forecast accuracy achieved", sub: "Facebook Prophet 30/60/90-day" },
-    { number: "∞", desc: "Immutable blockchain records", sub: "Polygon network + IPFS archive" },
-    { number: "0–100", desc: "Daily compliance score", sub: "A/B/C/D/F public grade system" },
+    { number: "3+", desc: "Sectors tracked in real-time", sub: "Industry · Transport · Energy", icon: "🏭", iconBg: "bg-blue-50 text-blue-600" },
+    { number: "87%", desc: "Forecast accuracy achieved", sub: "Facebook Prophet 30/60/90-day", icon: "📊", iconBg: "bg-blue-50 text-blue-600" },
+    { number: "∞", desc: "Immutable blockchain records", sub: "Polygon network + IPFS archive", icon: "🔗", iconBg: "bg-purple-50 text-purple-600" },
+    { number: "0–100", desc: "Daily compliance score", sub: "A/B/C/D/F public grade system", icon: "✓", iconBg: "bg-teal-50 text-teal-600" },
   ];
 
   return (
@@ -28,11 +39,14 @@ export default function StatsRow() {
           {stats.map((s, i) => (
             <div
               key={i}
-              className={`card-dashboard p-6 border-t-[3px] border-t-primary transition-all ${visible ? "animate-fade-up" : "opacity-0"}`}
+              className={`bg-white rounded-xl border border-slate-200 border-t-[3px] border-t-[#2563eb] p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(37,99,235,0.15)] transition-all duration-300 relative ${visible ? "animate-fade-up" : "opacity-0"}`}
               style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}
             >
+              <div className={`absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center text-lg ${s.iconBg}`}>
+                {s.icon}
+              </div>
               <AnimatedNumber value={s.number} />
-              <p className="text-sm font-semibold text-foreground mt-2">{s.desc}</p>
+              <p className="text-[13px] font-semibold text-[#64748b] mt-2">{s.desc}</p>
               <p className="text-xs text-muted-foreground mt-1">{s.sub}</p>
             </div>
           ))}

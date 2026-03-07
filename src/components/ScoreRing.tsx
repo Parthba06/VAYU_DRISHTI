@@ -20,7 +20,7 @@ export default function ScoreRing({ score, size = 120, strokeColor, showLabel = 
   useEffect(() => {
     let frame: number;
     const start = performance.now();
-    const duration = 1000;
+    const duration = 1200;
     const animate = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
@@ -33,7 +33,7 @@ export default function ScoreRing({ score, size = 120, strokeColor, showLabel = 
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <svg width={size} height={size}>
+      <svg width={size} height={size} style={{ filter: `drop-shadow(0 4px 8px ${color}40)` }}>
         <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#e2e8f0" strokeWidth={strokeWidth} />
         <circle
           cx={size / 2} cy={size / 2} r={radius} fill="none"

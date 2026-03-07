@@ -21,10 +21,10 @@ export default function HeroSection() {
           {/* Left */}
           <div className="animate-fade-up">
             <div className="text-xs font-medium text-muted-foreground mb-6">Home / Platform Overview</div>
-            <h1 className="font-display font-extrabold text-foreground leading-tight" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
+            <h1 className="font-display font-extrabold text-[#0f172a] leading-tight text-[36px] md:text-[44px] lg:text-[72px]">
               Track. Verify.
             </h1>
-            <h1 className="gradient-text font-display font-extrabold leading-tight" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
+            <h1 className="gradient-text font-display font-extrabold leading-tight text-[36px] md:text-[44px] lg:text-[72px]">
               Hold Polluters<br />Accountable.
             </h1>
 
@@ -40,41 +40,45 @@ export default function HeroSection() {
             <div className="flex flex-wrap gap-4 mt-6">
               {trustBadges.map((b) => (
                 <div key={b} className="flex items-center gap-1.5">
-                  <Check size={14} className="text-primary" />
-                  <span className="text-xs text-dash-dim">{b}</span>
+                  <Check size={14} className="text-[#2563eb]" />
+                  <span className="text-xs text-[#64748b]">{b}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Right - floating card */}
-          <div className="hidden lg:flex justify-center animate-float" style={{ animationDelay: "0.5s" }}>
+          <div className="flex justify-center animate-float mt-12 lg:mt-0" style={{ animationDelay: "0.5s" }}>
             <div className="w-full max-w-[380px] rounded-2xl p-5 border border-primary-border" style={{ background: "linear-gradient(135deg, hsl(214 100% 97%), hsl(214 100% 93%))", boxShadow: "0 24px 64px rgba(37,99,235,0.18), 0 8px 24px rgba(37,99,235,0.12)" }}>
               {/* Mini header */}
               <div className="rounded-lg px-3 py-2 flex items-center justify-between mb-4 btn-primary-gradient" style={{ cursor: "default" }}>
                 <div className="flex items-center gap-2">
                   <span className="text-xs">🌐</span>
-                  <span className="text-xs font-bold text-primary-foreground">EcoTrace</span>
+                  <span className="text-xs font-bold text-primary-foreground">VayuDrishti</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse-dot" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
                   <span className="text-[10px] text-primary-foreground/80">LIVE</span>
                 </div>
               </div>
 
               {/* Mini stats */}
               <div className="grid grid-cols-3 gap-2 mb-4">
-                {[{ n: "847", l: "Companies" }, { n: "23", l: "Alerts" }, { n: "92%", l: "Verified" }].map((s) => (
+                {[
+                  { n: "847", l: "Companies", color: "text-[#2563eb]" }, 
+                  { n: "23", l: "Alerts", color: "text-[#dc2626]" }, 
+                  { n: "92%", l: "Verified", color: "text-[#059669]" }
+                ].map((s) => (
                   <div key={s.l} className="bg-card rounded-lg p-2 text-center">
-                    <div className="text-sm font-bold text-primary">{s.n}</div>
-                    <div className="text-[9px] text-muted-foreground">{s.l}</div>
+                    <div className={`text-sm font-bold ${s.color}`}>{s.n}</div>
+                    <div className="text-[9px] text-[#64748b]">{s.l}</div>
                   </div>
                 ))}
               </div>
 
               {/* Mini chart bars */}
               <div className="space-y-2 mb-4">
-                <div className="text-[10px] text-muted-foreground font-medium">Sector Emissions Today</div>
+                <div className="text-[9px] text-[#64748b] font-medium">Sector Emissions</div>
                 {[
                   { icon: "🏭", name: "Industry", pct: 67, color: "#2563eb" },
                   { icon: "🚗", name: "Transport", pct: 42, color: "#0891b2" },
@@ -90,14 +94,13 @@ export default function HeroSection() {
                 ))}
               </div>
 
-              {/* Mini feed */}
-              <div className="space-y-1.5">
+              <div className="space-y-1.5 mt-[10px]">
                 {[
-                  { dot: "bg-success", text: "SolarGen Corp verified — A (92)" },
-                  { dot: "bg-danger", text: "CarbonHeavy flagged — 31.5%" },
-                  { dot: "bg-purple", text: "15 records → Polygon" },
+                  { dot: "bg-[#059669]", text: "SolarGen verified — A (92)" },
+                  { dot: "bg-[#dc2626]", text: "CarbonHeavy flagged — 31.5%" },
+                  { dot: "bg-[#7c3aed]", text: "15 records → Polygon" },
                 ].map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 animate-fade-up" style={{ animationDelay: `${i * 0.15}s` }}>
+                  <div key={i} className="flex items-center gap-2 animate-fade-up border-b border-[#f0f0f0] pb-[3px]" style={{ animationDelay: `${i * 0.15}s` }}>
                     <div className={`w-1.5 h-1.5 rounded-full ${f.dot}`} />
                     <span className="text-[9px] text-muted-foreground">{f.text}</span>
                   </div>

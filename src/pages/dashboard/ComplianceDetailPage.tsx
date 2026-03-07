@@ -75,8 +75,8 @@ export default function ComplianceDetailPage() {
             <div key={p.name} className="card-dashboard p-4 border-l-[3px]" style={{ borderLeftColor: p.color }}>
               <p className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: p.color }}>{p.name}</p>
               <div className="flex items-center justify-between mt-2">
-                <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden mr-2">
-                  <div className="h-full rounded-full transition-all duration-700" style={{ width: `${pct}%`, backgroundColor: pct < 50 ? "#dc2626" : pct < 75 ? "#d97706" : "#059669" }} />
+                <div className="flex-1 h-[8px] bg-[#f1f5f9] rounded-[4px] overflow-hidden mr-2">
+                  <div className="h-full rounded-[4px]" style={{ width: `${pct}%`, backgroundColor: pct < 50 ? "#dc2626" : pct < 75 ? "#d97706" : "#059669", animation: "progressFill 0.8s ease-out forwards" }} />
                 </div>
                 <span className="text-xs font-mono font-semibold text-foreground">{p.val}/{p.max}</span>
               </div>
@@ -88,13 +88,17 @@ export default function ComplianceDetailPage() {
 
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-4">
-        <div className="card-dashboard p-5">
-          <h3 className="text-sm font-semibold text-foreground mb-4">90-Day Emission History + AI Forecast</h3>
+        <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+          <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">90-Day Emission History + AI Forecast</h3>
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={allData}>
               <XAxis dataKey="date" tick={{ fontSize: 9 }} stroke="#94a3b8" interval={5} />
               <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
-              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Tooltip 
+                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+              />
               <Legend />
               <Line type="monotone" dataKey="value" stroke="#2563eb" dot={false} name="Actual" strokeWidth={2} />
               <Line type="monotone" dataKey="forecast" stroke="#60a5fa" dot={false} name="Forecast" strokeWidth={2} strokeDasharray="5 5" />
@@ -102,13 +106,17 @@ export default function ComplianceDetailPage() {
             </LineChart>
           </ResponsiveContainer>
         </div>
-        <div className="card-dashboard p-5">
-          <h3 className="text-sm font-semibold text-foreground mb-4">Monthly: Verified vs Self-Reported</h3>
+        <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+          <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Monthly: Verified vs Self-Reported</h3>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={monthlyData}>
               <XAxis dataKey="month" tick={{ fontSize: 10 }} stroke="#94a3b8" />
               <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
-              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Tooltip 
+                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+              />
               <Legend />
               <Bar dataKey="verified" fill="#2563eb" name="Verified" radius={[4, 4, 0, 0]} />
               <Bar dataKey="selfReported" fill="#d97706" name="Self-Reported" radius={[4, 4, 0, 0]} />

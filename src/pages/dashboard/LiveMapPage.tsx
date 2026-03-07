@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, CircleMarker, Popup, ZoomControl } from "react-leaflet";
 import { useNavigate } from "react-router-dom";
 import { useSocketSimulator } from "@/hooks/useSocketSimulator";
 import { getGradeColor } from "@/data/mockData";
@@ -47,10 +47,11 @@ export default function LiveMapPage() {
 
         {/* Map */}
         <div className="flex-1 relative">
-          <MapContainer center={[20.5, 78.9]} zoom={5} style={{ height: "100%", width: "100%" }} scrollWheelZoom={true}>
+          <MapContainer center={[20.5, 78.9]} zoom={5} style={{ height: "100%", width: "100%" }} scrollWheelZoom={true} zoomControl={false}>
+            <ZoomControl position="bottomright" />
             <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" attribution='&copy; <a href="https://carto.com/">CartoDB</a>' />
             {filtered.map((c) => (
-              <CircleMarker key={c.id} center={[c.lat, c.lng]} radius={Math.max(8, Math.log(c.emissions) * 3)} fillColor={getGradeColor(c.grade)} color={getGradeColor(c.grade)} fillOpacity={0.7} weight={1}>
+              <CircleMarker key={c.id} center={[c.lat, c.lng]} radius={Math.max(8, Math.log(c.emissions) * 3)} fillColor={getGradeColor(c.grade)} color={getGradeColor(c.grade)} fillOpacity={0.7} weight={1} className="animate-pulse-ring-map">
                 <Popup>
                   <div className="p-3 min-w-[240px]">
                     <div className="flex items-center gap-2 mb-2">

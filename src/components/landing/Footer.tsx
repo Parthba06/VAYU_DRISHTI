@@ -8,7 +8,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <Globe size={20} className="text-primary-bright" />
-              <span className="font-display font-extrabold text-primary-foreground">EcoTrace</span>
+              <span className="font-display font-extrabold text-primary-foreground">VayuDrishti</span>
             </div>
             <p className="text-sm text-primary-border leading-relaxed">Carbon accountability for a sustainable future</p>
           </div>
@@ -28,7 +28,7 @@ export default function Footer() {
       </div>
       <div className="border-t" style={{ borderColor: "#1e40af" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <p className="text-xs text-primary-border text-center">© 2026 EcoTrace · Endor Environmental Alliance · Built for real climate accountability</p>
+          <p className="text-xs text-primary-border text-center">© 2026 VayuDrishti · Endor Environmental Alliance · Built for real climate accountability</p>
         </div>
       </div>
     </footer>

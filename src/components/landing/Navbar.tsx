@@ -19,13 +19,13 @@ export default function Navbar() {
     <nav className={`sticky top-0 z-40 transition-all duration-300 border-b ${scrolled ? "glass-nav border-transparent" : "bg-card border-dash-border"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-          <Globe size={24} className="text-primary" />
-          <span className="font-display font-extrabold text-lg text-primary-darkest">EcoTrace</span>
+          <span className="text-2xl">🌐</span>
+          <span className="font-display font-extrabold text-lg text-[#1e3a8a]">VayuDrishti</span>
         </div>
 
         <div className="hidden lg:flex items-center gap-6">
           {links.map((l) => (
-            <span key={l} className="text-sm font-medium text-dash-dim hover:text-primary transition-colors cursor-pointer">{l}</span>
+            <span key={l} className="text-sm font-medium text-slate-600 hover:text-primary transition-all duration-200 cursor-pointer active:text-primary active:underline underline-offset-4">{l}</span>
           ))}
         </div>
 

@@ -67,8 +67,8 @@ export default function MyCompanyPage() {
         <div className="card-dashboard p-5 border-l-4 border-l-primary">
           <p className="text-xs text-muted-foreground">Data Submissions</p>
           <p className="text-2xl font-display font-bold text-foreground">{company.submissions}/30</p>
-          <div className="h-2 bg-muted rounded-full overflow-hidden mt-2">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${(company.submissions / 30) * 100}%` }} />
+          <div className="h-[8px] bg-[#f1f5f9] rounded-[4px] overflow-hidden mt-2">
+            <div className="h-full rounded-[4px] bg-[#2563eb]" style={{ width: `${(company.submissions / 30) * 100}%`, animation: "progressFill 0.8s ease-out forwards" }} />
           </div>
           <p className="text-[10px] text-muted-foreground mt-1">{30 - company.submissions} submissions remaining</p>
         </div>
@@ -103,8 +103,8 @@ export default function MyCompanyPage() {
                       </div>
                       <span className="text-sm font-mono font-bold text-foreground">{p.val}/{p.max}</span>
                     </div>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full rounded-full transition-all duration-700" style={{ width: `${pct}%`, backgroundColor: pct < 50 ? "#dc2626" : pct < 75 ? "#d97706" : "#059669" }} />
+                    <div className="h-[8px] bg-[#f1f5f9] rounded-[4px] overflow-hidden">
+                      <div className="h-full rounded-[4px]" style={{ width: `${pct}%`, backgroundColor: pct < 50 ? "#dc2626" : pct < 75 ? "#d97706" : "#059669", animation: "progressFill 0.8s ease-out forwards" }} />
                     </div>
                     <p className="text-[10px] text-muted-foreground mt-1 italic">{p.rec}</p>
                   </div>
@@ -120,13 +120,17 @@ export default function MyCompanyPage() {
               </div>
             </div>
           </div>
-          <div className="card-dashboard p-5">
-            <h3 className="text-sm font-semibold text-foreground mb-4">My 90-Day Emission Trend + AI Forecast</h3>
+          <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+            <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">My 90-Day Emission Trend + AI Forecast</h3>
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={allData}>
                 <XAxis dataKey="date" tick={{ fontSize: 9 }} stroke="#94a3b8" interval={5} />
                 <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
-                <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                  itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                  labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+                />
                 <Legend />
                 <Line type="monotone" dataKey="value" stroke="#2563eb" dot={false} name="Actual" strokeWidth={2} />
                 <Line type="monotone" dataKey="forecast" stroke="#60a5fa" dot={false} name="Forecast" strokeWidth={2} strokeDasharray="5 5" />

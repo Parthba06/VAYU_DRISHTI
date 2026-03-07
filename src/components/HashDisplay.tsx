@@ -18,10 +18,13 @@ export default function HashDisplay({ hash, showBadge = false }: HashDisplayProp
 
   return (
     <div className="flex items-center gap-2">
-      <div className="flex items-center gap-1.5 bg-muted rounded-full px-3 py-1">
-        <span className="font-mono text-xs text-muted-foreground">{truncated}</span>
-        <div className="cursor-pointer hover:text-primary transition-colors" onClick={handleCopy}>
-          {copied ? <Check size={12} className="text-success" /> : <Copy size={12} />}
+      <div className="flex items-center gap-1.5 bg-[#f1f5f9] rounded-full px-3 py-1 border border-transparent hover:border-[#2563eb]/20 transition-all">
+        <span className="font-mono text-xs text-[#64748b]">{truncated}</span>
+        <div className="relative group cursor-pointer hover:text-[#2563eb] transition-all active:scale-90" onClick={handleCopy}>
+          {copied ? <Check size={12} className="text-[#059669] animate-[wobble_0.5s_ease-in-out]" /> : <Copy size={12} />}
+          <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#0f172a] text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
+            {copied ? "Copied!" : "Copy Hash"}
+          </div>
         </div>
       </div>
       {showBadge && (

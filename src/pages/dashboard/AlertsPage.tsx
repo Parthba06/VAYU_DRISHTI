@@ -83,7 +83,10 @@ export default function AlertsPage() {
               <HashDisplay hash={a.hash} />
               {a.status === "pending" ? (
                 <div className="flex gap-2 mt-3">
-                  <div className="px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer text-primary-foreground" style={{ background: "linear-gradient(135deg, #d97706, #b45309)" }} onClick={() => handleWarn(a.id)}>Send Warning →</div>
+                  <div className="px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer text-white transition-all duration-300 hover:scale-105 hover:shadow-lg group" style={{ background: "linear-gradient(135deg, #d97706, #b45309)" }} onClick={() => handleWarn(a.id)}>
+                    <span className="group-hover:hidden">Send Warning →</span>
+                    <span className="hidden group-hover:inline">Confirm Warning</span>
+                  </div>
                   <div className="btn-secondary-outline px-4 py-2 text-xs font-semibold">View Full Profile →</div>
                 </div>
               ) : (
@@ -109,8 +112,8 @@ export default function AlertsPage() {
                 {Object.entries(sc.scores).map(([k, v]) => (
                   <div key={k} className="flex items-center gap-2">
                     <span className="text-xs text-muted-foreground w-24 capitalize">{k}</span>
-                    <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full rounded-full bg-primary" style={{ width: `${(v / 25) * 100}%` }} />
+                    <div className="flex-1 h-[8px] bg-[#f1f5f9] rounded-[4px] overflow-hidden">
+                      <div className="h-full rounded-[4px]" style={{ width: `${(v / 25) * 100}%`, backgroundColor: (v / 25) * 100 < 50 ? "#dc2626" : (v / 25) * 100 < 75 ? "#d97706" : "#059669", animation: "progressFill 0.8s ease-out forwards" }} />
                     </div>
                     <span className="text-xs font-mono w-8">{v}</span>
                   </div>
@@ -121,14 +124,18 @@ export default function AlertsPage() {
               </div>
             </div>
           </div>
-          <div className="lg:col-span-2 card-dashboard p-5">
-            <h3 className="text-sm font-semibold text-foreground mb-4">Grade Distribution</h3>
+          <div className="lg:col-span-2 bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+            <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Grade Distribution</h3>
             <ResponsiveContainer width="100%" height={250}>
               <PieChart>
                 <Pie data={gradeDistribution} dataKey="count" nameKey="grade" cx="50%" cy="50%" outerRadius={80} label={({ grade, count }) => `${grade}: ${count}`}>
                   {gradeDistribution.map((e, i) => <Cell key={i} fill={e.color} />)}
                 </Pie>
-                <Tooltip />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                  itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                  labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+                />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>

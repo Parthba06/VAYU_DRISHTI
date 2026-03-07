@@ -3,18 +3,18 @@ interface StatusBadgeProps {
 }
 
 export default function StatusBadge({ status }: StatusBadgeProps) {
-  const configs: Record<string, { bg: string; text: string; label: string; animate?: boolean }> = {
-    verified: { bg: "bg-success-light", text: "text-success", label: "✓ VERIFIED" },
-    flagged: { bg: "bg-danger-light", text: "text-danger", label: "⚠ FLAGGED", animate: true },
-    pending: { bg: "bg-warning-light", text: "text-warning", label: "⏳ PENDING" },
-    resolved: { bg: "bg-muted", text: "text-muted-foreground", label: "✓ RESOLVED" },
-    warning_sent: { bg: "bg-warning-light", text: "text-orange", label: "⚡ WARNING SENT" },
-    confirmed: { bg: "bg-success-light", text: "text-success", label: "✓ CONFIRMED" },
+  const configs: Record<string, { classes: string; label: string }> = {
+    verified: { classes: "bg-[#dcfce7] text-[#15803d] border border-[#86efac]", label: "✓ VERIFIED" },
+    flagged: { classes: "bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5] animate-[pulse_1.5s_ease_infinite]", label: "⚠ FLAGGED" },
+    pending: { classes: "bg-[#fef3c7] text-[#d97706] border border-[#fcd34d]", label: "⏳ PENDING" },
+    resolved: { classes: "bg-[#f1f5f9] text-[#64748b] border border-[#e2e8f0]", label: "✓ RESOLVED" },
+    warning_sent: { classes: "bg-[#fff7ed] text-[#ea580c] border border-[#fdba74]", label: "⚡ WARNING SENT" },
+    confirmed: { classes: "bg-[#dcfce7] text-[#15803d] border border-[#86efac]", label: "✓ CONFIRMED" },
   };
   const config = configs[status] || configs.pending;
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wide ${config.bg} ${config.text} ${config.animate ? "animate-pulse-scale" : ""}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wide ${config.classes}`}>
       {config.label}
     </span>
   );

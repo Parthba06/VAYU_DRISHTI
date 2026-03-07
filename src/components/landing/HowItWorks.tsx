@@ -21,7 +21,7 @@ export default function HowItWorks() {
     <section className="py-20" style={{ background: "#f0f7ff" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-display font-bold text-foreground">How EcoTrace Works</h2>
+          <h2 className="text-3xl font-display font-bold text-foreground">How VayuDrishti Works</h2>
           <p className="text-muted-foreground mt-2">Three steps from raw data to public accountability</p>
         </div>
 

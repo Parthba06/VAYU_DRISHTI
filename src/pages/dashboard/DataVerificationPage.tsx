@@ -72,13 +72,17 @@ export default function DataVerificationPage() {
             </div>
           </div>
 
-          <div className="card-dashboard p-5">
-            <h3 className="text-sm font-semibold text-foreground mb-4">24-Hour Multi-Source Comparison</h3>
+          <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+            <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">24-Hour Multi-Source Comparison</h3>
             <ResponsiveContainer width="100%" height={240}>
               <AreaChart data={hourlyData}>
                 <XAxis dataKey="hour" tick={{ fontSize: 10 }} stroke="#94a3b8" />
                 <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
-                <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                  itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                  labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+                />
                 <Legend />
                 <Area type="monotone" dataKey="industry" stroke="#2563eb" fill="#2563eb" fillOpacity={0.15} name="IoT" />
                 <Area type="monotone" dataKey="transport" stroke="#0891b2" fill="#0891b2" fillOpacity={0.15} name="Satellite" />

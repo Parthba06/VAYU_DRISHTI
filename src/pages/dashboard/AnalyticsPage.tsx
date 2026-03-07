@@ -23,13 +23,17 @@ export default function AnalyticsPage() {
 
       {/* Row 1 */}
       <div className="grid lg:grid-cols-3 gap-4">
-        <div className="card-dashboard p-5">
-          <h3 className="text-sm font-semibold text-foreground mb-4">Sector Emission Trends — 24h</h3>
+        <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+          <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Sector Emission Trends — 24h</h3>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={hourlyData}>
               <XAxis dataKey="hour" tick={{ fontSize: 9 }} stroke="#94a3b8" />
               <YAxis tick={{ fontSize: 9 }} stroke="#94a3b8" />
-              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Tooltip 
+                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+              />
               <Legend wrapperStyle={{ fontSize: 11 }} />
               <Line type="monotone" dataKey="industry" stroke="#2563eb" dot={false} name="Industry" />
               <Line type="monotone" dataKey="transport" stroke="#0891b2" dot={false} name="Transport" />
@@ -38,13 +42,17 @@ export default function AnalyticsPage() {
           </ResponsiveContainer>
         </div>
 
-        <div className="card-dashboard p-5">
-          <h3 className="text-sm font-semibold text-foreground mb-4">Company Compliance Distribution</h3>
+        <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+          <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Company Compliance Distribution</h3>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={gradeDistribution}>
               <XAxis dataKey="grade" tick={{ fontSize: 11 }} stroke="#94a3b8" />
               <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" />
-              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Tooltip 
+                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+              />
               <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                 {gradeDistribution.map((e, i) => <Cell key={i} fill={e.color} />)}
               </Bar>
@@ -52,14 +60,18 @@ export default function AnalyticsPage() {
           </ResponsiveContainer>
         </div>
 
-        <div className="card-dashboard p-5">
-          <h3 className="text-sm font-semibold text-foreground mb-4">Sector Share of Total Emissions</h3>
+        <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+          <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Sector Share of Total Emissions</h3>
           <ResponsiveContainer width="100%" height={220}>
             <PieChart>
               <Pie data={sectorEmissions} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={75} label={({ name }) => name}>
                 {sectorEmissions.map((e, i) => <Cell key={i} fill={e.color} />)}
               </Pie>
-              <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+              <Tooltip 
+                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+                labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+              />
               <Legend wrapperStyle={{ fontSize: 11 }} />
             </PieChart>
           </ResponsiveContainer>
@@ -67,14 +79,18 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Row 2 */}
-      <div className="card-dashboard p-5">
-        <h3 className="text-sm font-semibold text-foreground mb-4">Verified vs Flagged vs Self-Reported — Monthly</h3>
+      <div className="bg-white rounded-xl border border-[#e2e8f0] p-5 shadow-sm">
+        <h3 className="text-[14px] font-bold text-[#0f172a] mb-4">Verified vs Flagged vs Self-Reported — Monthly</h3>
         <ResponsiveContainer width="100%" height={280}>
           <ComposedChart data={sectorEmissionMonthly}>
             <XAxis dataKey="month" tick={{ fontSize: 10 }} stroke="#94a3b8" />
             <YAxis yAxisId="left" tick={{ fontSize: 10 }} stroke="#94a3b8" />
             <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} stroke="#d97706" />
-            <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} />
+            <Tooltip 
+              contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", padding: "10px 14px", fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+              itemStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} 
+              labelStyle={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#0f172a" }}
+            />
             <Legend wrapperStyle={{ fontSize: 11 }} />
             <Bar yAxisId="left" dataKey="verified" fill="#2563eb" name="Verified" radius={[4, 4, 0, 0]} />
             <Bar yAxisId="left" dataKey="flagged" fill="#dc2626" name="Flagged" radius={[4, 4, 0, 0]} />
