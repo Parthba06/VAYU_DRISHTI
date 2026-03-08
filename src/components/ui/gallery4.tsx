@@ -33,7 +33,7 @@ const ecotraceData: Gallery4Item[] = [
       "Factory, vehicle & power plant sensors stream live CO₂ data via paho-mqtt with JWT authentication across Industry, Transport & Energy sectors.",
     href: "/dashboard/data",
     image:
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+      "https://www.vodafone.co.uk/newscentre/wp-content/uploads/2020/07/Matthew-Wilkinson-and-IoT-Sensor-scaled.jpg",
   },
   {
     id: "satellite-verification",
@@ -42,7 +42,7 @@ const ecotraceData: Gallery4Item[] = [
       "NASA GEOS-CF & Google Earth Engine triangulate every self-reported emission value. Discrepancies above 20% are automatically flagged.",
     href: "/dashboard/data",
     image:
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+      "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2021/02/co2m/23148245-1-eng-GB/CO2M_pillars.jpg",
   },
   {
     id: "ai-forecasting",
@@ -51,7 +51,7 @@ const ecotraceData: Gallery4Item[] = [
       "Facebook Prophet predicts sector-level emissions 30, 60 & 90 days ahead with 87% accuracy using seasonal decomposition and machine learning.",
     href: "/dashboard/analytics",
     image:
-      "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+      "https://images.unsplash.com/photo-1488229297570-58520851e868?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
   },
   {
     id: "blockchain-audit",
@@ -60,7 +60,7 @@ const ecotraceData: Gallery4Item[] = [
       "Every verified emission record is SHA-256 hashed and permanently written to Polygon via Solidity smart contracts. Tamper-proof and immutable forever.",
     href: "/dashboard/alerts",
     image:
-      "https://images.unsplash.com/photo-1639762681057-408e52192e55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+      "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
   },
   {
     id: "compliance-scoring",
@@ -69,7 +69,7 @@ const ecotraceData: Gallery4Item[] = [
       "Every company gets a 0–100 daily compliance score (A/B/C/D/F) based on emission volume, trend, data integrity & violation history. Publicly visible.",
     href: "/dashboard/profiles",
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
   },
 ];
 

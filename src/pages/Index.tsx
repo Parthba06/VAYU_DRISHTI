@@ -7,6 +7,7 @@ import { VayuDrishtiTimeline } from "@/components/landing/VayuDrishtiTimeline";
 import ForSections from "@/components/landing/ForSections";
 import SDGSection from "@/components/landing/SDGSection";
 import Footer from "@/components/landing/Footer";
+import NewsletterSection from "@/components/landing/NewsletterSection";
 
 export default function LandingPage() {
   useEffect(() => {
@@ -39,6 +40,7 @@ export default function LandingPage() {
           <VayuDrishtiTimeline />
           <ForSections />
           <SDGSection />
+          <NewsletterSection />
           <Footer />
         </div>
       </ScrollExpandMedia>
